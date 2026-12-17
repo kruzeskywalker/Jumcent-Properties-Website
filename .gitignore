@@ -13,3 +13,7 @@
 __pycache__/
 *.pyc
 node_modules/
+
+# Local raw photo archive & private landlord tenancy documents (do not expose publicly on jumcentproperties.co.uk)
+West street/
+Tenant Documents - Sky-West Street House/

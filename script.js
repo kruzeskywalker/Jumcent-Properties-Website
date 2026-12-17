@@ -24,6 +24,7 @@
     initScrollReveal();
     initPropertyFilters();
     initGalleryAndLightbox();
+    initRentCalculator();
     initContactForm();
     initCookieConsent();
   });
@@ -486,6 +487,49 @@
     });
 
     syncSlide(0);
+
+    // Allow clicking inline floorplan preview to open fullscreen lightbox at the floorplan slide
+    const floorplanPreview = document.getElementById('floorplan-preview');
+    if (floorplanPreview) {
+      floorplanPreview.addEventListener('click', function () {
+        const fpIdx = thumbs.findIndex(function (t) {
+          const im = t.querySelector('img');
+          return im && im.getAttribute('src') && im.getAttribute('src').indexOf('floorplan') !== -1;
+        });
+        if (fpIdx !== -1) {
+          syncSlide(fpIdx);
+        }
+        openLightbox();
+      });
+    }
+  }
+
+  // ============================================
+  // 8b. RENT AFFORDABILITY CALCULATOR
+  // ============================================
+  function initRentCalculator() {
+    const rentInput = document.getElementById('monthly-rent-input');
+    const outputBox = document.getElementById('affordability-output');
+    if (!rentInput || !outputBox) return;
+
+    function updateCalculation() {
+      const rent = parseFloat(rentInput.value);
+      if (!rent || rent <= 0) {
+        outputBox.textContent = 'Enter a monthly rent amount above to view recommended annual income.';
+        return;
+      }
+      const annual = Math.round(rent * 30);
+      outputBox.innerHTML = '';
+      outputBox.appendChild(document.createTextNode('Recommended combined annual income: '));
+      const strong = document.createElement('strong');
+      strong.textContent = '£' + annual.toLocaleString('en-GB');
+      outputBox.appendChild(strong);
+      outputBox.appendChild(
+        document.createTextNode(' per year (based on £' + Math.round(rent).toLocaleString('en-GB') + ' PCM).')
+      );
+    }
+
+    rentInput.addEventListener('input', updateCalculation);
   }
 
   // ============================================
