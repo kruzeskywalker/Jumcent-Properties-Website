@@ -10,6 +10,32 @@
   const CONSENT_STORAGE_KEY = 'jumcent_cookie_consent_v1';
   let gaLoaded = false;
 
+  // Clean URL redirect support (CSP-compliant 'self' script for /properties/, /about/, etc.)
+  const CLEAN_ROUTE_MAP = {
+    'properties': '/properties.html',
+    'about': '/about.html',
+    'about-us': '/about.html',
+    'contact': '/contact.html',
+    'privacy': '/privacy.html',
+    'terms': '/terms.html',
+    'sky-glover': '/property-sky-glover.html',
+    'property-sky-glover': '/property-sky-glover.html',
+    'campbell': '/property-campbell.html',
+    'property-campbell': '/property-campbell.html',
+    'fenham': '/property-fenham.html',
+    'property-fenham': '/property-fenham.html',
+    'west-street': '/property-west-street.html',
+    'sky-west-street': '/property-west-street.html',
+    'property-west-street': '/property-west-street.html',
+    'skyhouse': '/property-skyhouse.html',
+    'property-skyhouse': '/property-skyhouse.html'
+  };
+  const normalizedSlug = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (normalizedSlug && Object.prototype.hasOwnProperty.call(CLEAN_ROUTE_MAP, normalizedSlug)) {
+    window.location.replace(CLEAN_ROUTE_MAP[normalizedSlug] + window.location.search + window.location.hash);
+    return;
+  }
+
   // Enable progressive reveal styles before paint when motion is permitted
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion) {
@@ -414,12 +440,13 @@
         t.setAttribute('aria-current', active ? 'true' : 'false');
       });
 
-      mainImg.src = thumbImg.src;
+      const fullSrc = thumbImg.getAttribute('data-full') || thumbImg.src;
+      mainImg.src = fullSrc;
       mainImg.alt = thumbImg.alt;
       counter.textContent = (currentIndex + 1) + ' / ' + thumbs.length;
 
       if (!modal.hidden) {
-        modalImg.src = thumbImg.src;
+        modalImg.src = fullSrc;
         modalImg.alt = thumbImg.alt;
         caption.textContent = thumbImg.alt + ' (' + (currentIndex + 1) + ' of ' + thumbs.length + ')';
       }
@@ -494,7 +521,8 @@
       floorplanPreview.addEventListener('click', function () {
         const fpIdx = thumbs.findIndex(function (t) {
           const im = t.querySelector('img');
-          return im && im.getAttribute('src') && im.getAttribute('src').indexOf('floorplan') !== -1;
+          const ref = im && (im.getAttribute('data-full') || im.getAttribute('src'));
+          return ref && ref.indexOf('floorplan') !== -1;
         });
         if (fpIdx !== -1) {
           syncSlide(fpIdx);
@@ -641,7 +669,7 @@
               const errMsg =
                 data && Array.isArray(data.errors)
                   ? data.errors.map(function (err) { return err.message; }).join(', ')
-                  : 'Sorry, there was a problem sending your message. Please email us directly at info@skykruze.com.';
+                  : 'Sorry, there was a problem sending your message. Please email us directly at jumcentpptltd@gmail.com.';
               showBannerFeedback(form, errMsg, 'error');
             });
           }
@@ -649,7 +677,7 @@
         .catch(function () {
           showBannerFeedback(
             form,
-            'Network error while submitting the form. Please try again or email info@skykruze.com.',
+            'Network error while submitting the form. Please try again or email jumcentpptltd@gmail.com.',
             'error'
           );
         })

@@ -1,33 +1,17 @@
 # Jumcent Properties Website
 
-Official website for **Jumcent Properties** (`https://jumcentproperties.co.uk`) — showcasing fully furnished short-let and contractor accommodation across the United Kingdom and select international locations.
+Official website for **Jumcent Properties Limited** (`https://jumcentproperties.co.uk`) — Company No. `16903010` (Registered Office: `8 William Morrey Close, Crewe, England, CW1 4ST`), showcasing serviced short-let accommodation and residential lettings across the United Kingdom and select international locations.
 
 ## Portfolio
 
-- **Sky-Glover House** — 2-Bedroom Terraced Home in Crewe, Cheshire East, UK (`property-sky-glover.html`)
-- **Campbell Place** — 4-Bedroom Contractor & Family Home in Stoke-on-Trent, UK (`property-campbell.html`)
-- **Fenham Place** — 3-Bedroom Serviced Home in Newcastle upon Tyne, UK (`property-fenham.html`)
+- **Sky-Glover House** — 2-Bedroom Short-Let Home in Crewe, Cheshire East, UK (`property-sky-glover.html`)
+- **Campbell Place** — 4-Bedroom Contractor & Family Short-Let Home in Stoke-on-Trent, UK (`property-campbell.html`)
+- **Fenham Place** — 3-Bedroom Short-Let Home in Newcastle upon Tyne, UK (`property-fenham.html`)
+- **Sky-West Street House** — 2-Bedroom Long-Term Residential Rental (£850 PCM) in Crewe, CW1, UK (`property-west-street.html`)
 - **SkyHouse Shortlet Apartment** — 1-Bedroom Serviced Apartment in Oba-Ile, Akure, Nigeria (`property-skyhouse.html`)
-
-## Key Features
-
-- **WCAG 2.2 AA Accessible Dark Design System** (`styles.css`)
-- **UK & International Portfolio Filter** (`properties.html`)
-- **Keyboard, Touch-Swipe & Fullscreen Photo Lightbox** (`script.js`)
-- **UK PECR / GDPR Consent-Gated Google Analytics** (`privacy.html`, `script.js`)
-- **Schema.org Structured Data (`LodgingBusiness`, `CollectionPage`, `FAQPage`, `BreadcrumbList`)**
-- **Security Headers Ready** (`_headers` for Cloudflare Pages / Netlify)
-
-## Local Development
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
 
 ## Contact
 
-- **Email:** info@skykruze.com
+- **Email:** jumcentpptltd@gmail.com
 - **Phone / WhatsApp:** +44 7751 573 029
 - **Website:** https://jumcentproperties.co.uk
