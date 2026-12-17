@@ -1,6 +1,6 @@
 # Jumcent Properties Website
 
-Official website for **Jumcent Properties Limited** (`https://jumcentproperties.co.uk`) — Company No. `16903010` (Registered Office: `8 William Morrey Close, Crewe, England, CW1 4ST`), showcasing serviced short-let accommodation and residential lettings across the United Kingdom and select international locations.
+Official website for **Jumcent Properties Limited** (`https://jumcentproperties.co.uk`) — Company No. `16903010` (Crewe, Cheshire East), showcasing serviced short-let accommodation and residential lettings across the United Kingdom and select international locations.
 
 ## Portfolio
 
